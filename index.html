@@ -570,6 +570,7 @@
 
                 <div id="o2tResult" class="result-panel" style="border-left-color:#e65100; display:none;">
                     <div class="result-line"><span>剩餘時間</span><b><span id="res-o2t-min">--</span> 分鐘</b></div>
+                    <div class="result-line"><span>換算</span><b><span id="res-o2t-hr">--</span></b></div>
                     <div id="res-o2t-warn" style="text-align:center; font-weight:bold; margin-top:8px;"></div>
                 </div>
             </div>
@@ -600,6 +601,7 @@
                   <a href="https://drive.google.com/file/d/1HsEeseQ9FCsCt83RDf4Dzz-tuHF2qTUv/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#00838f; border-color:#B2DFDB; display:block;">吸藥指南</a>
                   <span onclick="event.stopPropagation(); closeMenu('miscOverlay'); setTimeout(()=>openMenu('aerogenModal'),200);" style="cursor:pointer; font-size:18px; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1.5px solid #ffe082; background:#fffde7;" title="Aerogen 使用提醒">⚠️</span>
                 </div>
+                <a href="https://rtuser-rt.github.io/RT-EIT/" target="_blank" class="menu-btn" style="color:#00838f; border-color:#B2DFDB;">EIT 計算工具</a>
                 <a href="https://drive.google.com/file/d/1yqTZgv55P5pkw3qMpBd1ggsWVJhQ6TxA/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#00838f; border-color:#B2DFDB;">咳嗽機</a>
                 <a href="javascript:void(0)" onclick="document.getElementById('noMachineExpand').style.display = document.getElementById('noMachineExpand').style.display === 'none' ? 'block' : 'none';" class="menu-btn" style="color:#00838f; border-color:#B2DFDB;">NO 怪機 ▾</a>
                 <div id="noMachineExpand" style="display:none; padding-left:12px; display:none;">
@@ -650,7 +652,6 @@
                   <a href="https://drive.google.com/file/d/1CAdemvvMeubScnavA6XGRrarGD9-lLu8/view?usp=drivesdk" target="_blank" style="cursor:pointer; font-size:18px; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1.5px solid #ffe082; background:#fffde7; text-decoration:none;">⚠️</a>
                 </div>
                 <a href="https://drive.google.com/file/d/1cFrYrbYfG6yj5UTCXFoUUZ25GmoA3RMd/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#8e24aa; border-color:#e1bee7;">PAV</a>
-                <a href="https://www.draeger.com/en_me/Hospital/Mechanical-Ventilation/Wean/Variable-Pressure-Support" target="_blank" class="menu-btn" style="color:#8e24aa; border-color:#e1bee7;">Variable PSV</a>
                 <div style="position:relative;">
                   <a href="https://drive.google.com/file/d/1FkIn0ORei7SYVCvYr8iTM2y3Hbsa6QoO/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#8e24aa; border-color:#e1bee7; display:block;">NO</a>
                   <span onclick="event.stopPropagation(); closeMenu('techOverlay'); setTimeout(()=>openMenu('inoWarningModal'),200);" style="cursor:pointer; font-size:18px; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1.5px solid #ffe082; background:#fffde7;" title="iNO 臨床警語">⚠️</span>
@@ -1183,6 +1184,7 @@
             const hrs   = Math.floor(mins / 60);
             const rem   = mins % 60;
             document.getElementById('res-o2t-min').innerText = mins;
+            document.getElementById('res-o2t-hr').innerText  = hrs > 0 ? `約 ${hrs} 小時 ${rem} 分鐘` : `約 ${rem} 分鐘`;
             let warn = '', warnColor = '#1b5e20';
             if (mins < 15) {
                 warn = '🚨 快沒氧了！立即更換鋼瓶';
@@ -1879,16 +1881,6 @@
                 <div style="position:relative;">
                   <a href="https://drive.google.com/file/d/1-1aCzUFa0md0t_43Aj0EGzBjbZtsmwjB/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4; display:block;">HFNC 鼻導管選擇</a>
                   <span onclick="event.stopPropagation(); closeMenu('pedsOverlay'); setTimeout(()=>openMenu('hfncCannulaNoteModal'),200);" style="cursor:pointer; font-size:18px; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:10px; border:1.5px solid #ffe082; background:#fffde7;" title="備註">⚠️</span>
-                </div>
-                <!-- 兒科初始設定 expandable -->
-                <div style="position:relative;">
-                  <a onclick="event.preventDefault(); var el=document.getElementById('pedsInitExpand'); el.style.display=el.style.display==='none'?'block':'none';" href="#" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4; display:block;">兒科初始設定 ▾</a>
-                </div>
-                <div id="pedsInitExpand" style="display:none; padding-left:12px;">
-                  <a href="https://drive.google.com/file/d/1iglrJUPb901kuSdbmDHJ3G5HbKzinBA8/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4; display:block; margin-top:6px;">NICU 呼吸器初始設定</a>
-                  <a href="https://drive.google.com/file/d/1k05Ea-9iRmuauaQExmncDsizcOWRE3IR/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4; display:block; margin-top:6px;">PICU 呼吸器初始設定</a>
-                  <a href="https://drive.google.com/file/d/1LOhTgVtqX24EBZOVLp1fWCgJemB5WKmJ/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4; display:block; margin-top:6px;">NAVA 初始設定</a>
-                  <a href="https://drive.google.com/file/d/1N0h3nXCyIpVcV99uN_WejiLGMQhRI1IG/view?usp=drive_link" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4; display:block; margin-top:6px;">HFOV 初始設定</a>
                 </div>
                 <a href="https://drive.google.com/file/d/12gIpyvOlJj4gKPmdJJbpqmf0aBMNnj0H/view?usp=drivesdk" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4;">新生兒常見呼吸器操作與故障排除 1</a>
                 <a href="https://drive.google.com/file/d/1c7Ehw6sIAqTBz4ci3X-rm0-R4SgdcMl5/view?usp=drivesdk" target="_blank" class="menu-btn" style="color:#5D4037; border-color:#BCAAA4;">新生兒常見呼吸器操作與故障排除 2</a>
